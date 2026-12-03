@@ -1,0 +1,11 @@
+@DryboxServer_HostAddress = http://localhost:5094
+
+GET {{DryboxServer_HostAddress}}/todos/
+Accept: application/json
+
+###
+
+GET {{DryboxServer_HostAddress}}/todos/1
+Accept: application/json
+
+###
