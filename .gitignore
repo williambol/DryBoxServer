@@ -1,2 +1,8 @@
 /DryboxServer/bin/
 /DryboxServer/obj/
+
+/Drybox.Client/bin/
+/Drybox.Client/obj/
+
+/Test/bin/
+/Test/obj/

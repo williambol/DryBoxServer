@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-var builder = WebApplication.CreateSlimBuilder(args);
+var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.ConfigureHttpJsonOptions(options =>
 {
@@ -33,9 +33,18 @@ if (app.Configuration.GetValue("Database:MigrateOnStartup", true))
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseWebAssemblyDebugging();
 }
 
-app.MapPost("/{deviceGuid}", async Task<Results<Ok, NotFound>> (Guid deviceGuid, [FromBody] IEnumerable<ReadingDto> readingDtos, DryboxContext context) =>
+app.UseBlazorFrameworkFiles();
+app.UseRouting();
+app.MapStaticAssets();
+
+RouteGroupBuilder api = app.MapGroup("api");
+
+RouteGroupBuilder devices = api.MapGroup("devices");
+
+devices.MapPost("/{deviceGuid}", async Task<Results<Ok, NotFound>> (Guid deviceGuid, [FromBody] IEnumerable<ReadingDto> readingDtos, DryboxContext context) =>
 {
     DateTimeOffset now = DateTimeOffset.UtcNow;
     
@@ -58,6 +67,8 @@ app.MapPost("/{deviceGuid}", async Task<Results<Ok, NotFound>> (Guid deviceGuid,
 
     return TypedResults.Ok();
 }).WithName("AddReadings");
+
+app.MapFallbackToFile("index.html");
 
 app.Run();
 

@@ -1,0 +1,32 @@
+@page "/Error"
+<BbButton @onclick="TriggerError">Test Error UI</BbButton>
+
+<BbButton Variant="ButtonVariant.Destructive" Size="ButtonSize.Small"
+          @onclick="() => isDeleteOpen = true">
+    <LucideIcon Name="trash-2" class="mr-2 h-4 w-4" />
+    Delete
+</BbButton>
+
+<BbAlertDialog @bind-Open="isDeleteOpen">
+    <BbAlertDialogContent>
+        <BbAlertDialogHeader>
+            <BbAlertDialogTitle>An unhandled error has occurred</BbAlertDialogTitle>
+        </BbAlertDialogHeader>
+        <BbAlertDialogFooter>
+            <BbAlertDialogAction>
+                <BbButton Variant="ButtonVariant.Ghost">Reload</BbButton>
+            </BbAlertDialogAction>
+        </BbAlertDialogFooter>
+    </BbAlertDialogContent>
+</BbAlertDialog>
+
+@code {
+    private bool isDeleteOpen = false;
+
+    private void HandleDeleteProject()
+    {
+        isDeleteOpen = false;
+    }
+    
+    private void TriggerError() => throw new InvalidOperationException("Simulated unhandled error");
+}
