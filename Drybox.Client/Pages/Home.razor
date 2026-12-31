@@ -1,9 +1,26 @@
 ﻿@page "/"
+@using Drybox.Client.Clients
+@using DrySpool.Shared.Dtos
+@inject IDeviceClient DeviceClient;
 
 <PageTitle>Home</PageTitle>
 
-<h1>Hello, world!</h1>
+<div class="relative flex-1">
+    <BbFab Fixed="false" AriaLabel="New message" OnClick="Compose">
+        <Icon><LucideIcon Name="plus" Size="24" /></Icon>
+    </BbFab>
+</div>
 
-<BbButton>Button</BbButton>
+@code {
+    private IEnumerable<DeviceDto> _devices = [];
+    
+    private void Compose() { }
 
-Welcome to your new app.
+    protected override async Task OnInitializedAsync()
+    {
+        _devices = await DeviceClient.GetDevices();
+        
+        await base.OnInitializedAsync();
+    }
+
+}

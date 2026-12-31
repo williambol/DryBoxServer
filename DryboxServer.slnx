@@ -1,5 +1,5 @@
 <Solution>
   <Project Path="Drybox.Client/Drybox.Client.csproj" />
   <Project Path="DryboxServer/DryboxServer.csproj" />
-  <Project Path="Test/Test.csproj" />
+  <Project Path="DrySpool.Shared/DrySpool.Shared.csproj" />
 </Solution>
